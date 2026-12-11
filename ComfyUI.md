@@ -1,0 +1,48 @@
+# ComfyUI
+
+Three ways to use a board's prompt in ComfyUI. All of them expect ComfyUI to be running; its address is set in the Generate panel (default `http://127.0.0.1:8188`). The light on the **Generate** button is green when ComfyUI answers at that address and red when nothing does; it is checked every ten seconds.
+
+## The PromptWaffle Prompt node
+
+A ComfyUI node whose output is the prompt of the board you have open. It updates as you change the board and shows the prompt in the board's colours.
+
+**Install**
+
+1. Double-click `install-comfyui-node.bat` in the PromptWaffle folder.
+2. Paste your ComfyUI folder when asked: the one that contains `custom_nodes`.
+3. Restart ComfyUI.
+4. Add **PromptWaffle > PromptWaffle Prompt** and connect its `prompt` output to where your prompt text goes, for example the `text` input of a CLIP Text Encode node.
+
+By hand: copy `comfyui-node\promptwaffle` into ComfyUI's `custom_nodes` folder and restart ComfyUI. `update.bat` brings an installed node up to date.
+
+## The Generate panel
+
+**Generate** in the toolbar opens it.
+
+1. Load a workflow, either way:
+   - **Use the open workflow** takes the workflow open in the Workflow view. It does not have to be run first. If the Workflow view has not been opened yet, PromptWaffle opens it and waits for ComfyUI's editor to load.
+   - **Use ComfyUI's last run** takes the workflow ComfyUI last ran.
+   - **Use Ideogram 4.6** and **Use Moss** take a workflow that comes with PromptWaffle. Their models must be in ComfyUI; a missing file is named.
+2. PromptWaffle says how many nodes it loaded. The workflow is kept until you load another, so do this again after changing it in ComfyUI.
+3. **Prompt goes to**: the text input that will receive the board's prompt. The PromptWaffle Prompt node is picked if the workflow has one; otherwise the text the sampler's positive input leads to. Pick another if that is wrong.
+4. **Seed for the next run** is the seed the next picture is made with; type one to choose it. **After each run** says what it does next: **Random** draws a new one, **Fixed** keeps it, **Incremental** adds 1, **Decremental** takes 1 away. Under the board **Width** and **Height**, seven aspect ratios and 1 to 6 megapixels set the size of the next render.
+5. **Generate**. The panel shows the time while it runs and the pictures when it is done. Each picture is shown whole, whatever its shape; click it to see it full size.
+
+Under each picture:
+
+- **Reference** adds it to the open board as a reference image.
+- **Character** opens Character Builder with it as a reference picture, in the first free image slot.
+- **Snippet** saves the prompt that made it as one snippet.
+- **Copy** copies that prompt.
+- The **# number** is the seed that made it: click it to use that seed for the next run and hold it.
+- **Remove** takes the picture out of the panel. The file ComfyUI saved stays in ComfyUI's output folder.
+
+If ComfyUI refuses the workflow or stops with an error, the panel shows ComfyUI's message.
+
+## The Workflow view
+
+The **Workflow** tab beside **Prompts** shows ComfyUI's own editor inside the PromptWaffle window. The library folds to a rail, and the board picker and the prompt stay on screen, so you can change boards and watch the PromptWaffle Prompt node follow. **Reload** reloads the editor.
+
+## The old text-file method
+
+1.x had a **Send to ComfyUI** button that wrote the prompt to `promptwaffle_prompt.txt` for a file-reading node. 2.0 does not have it; use the node or the Generate panel.
